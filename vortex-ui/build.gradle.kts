@@ -11,8 +11,8 @@ plugins {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 repositories {
@@ -36,7 +36,10 @@ dependencies {
     // own open handles, which the migrator's isolated heclib cannot reach.
     // vortex-api declares this too, but as `implementation`, so it does not
     // reach here. Same coordinates and same isTransitive as there.
-    implementation("mil.army.usace.hec:hec-monolith:3.+") {
+    implementation("mil.army.usace.hec:hec-monolith:8.+") {
+        isTransitive = false
+    }
+    implementation("mil.army.usace.hec:hec-heclib:8.+") {
         isTransitive = false
     }
     testImplementation("org.junit.jupiter:junit-jupiter:5.4.2")

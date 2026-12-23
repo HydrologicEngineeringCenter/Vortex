@@ -311,7 +311,7 @@ object Builders {
     }
 
     // No requirements here. Gradle needs JDK 21 (the bundled runtime and the
-    // Adoptium JRE dependencies are 21.0.9; source/target is 17), but where that
+    // Adoptium JRE dependencies are 21.0.9; source/target is 21), but where that
     // JDK comes from now differs by platform: Windows and macOS take it from the
     // agent's JDK_21_0_x64 capability, while Linux takes it from the container
     // image. A template requirement is inherited and cannot be removed by a

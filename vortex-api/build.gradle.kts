@@ -4,8 +4,8 @@ plugins {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 repositories {
@@ -21,11 +21,14 @@ dependencies {
         runtimeOnly("net.java.dev.jna:jna:5.13.0")
     }
     
-    implementation("mil.army.usace.hec:hec-monolith:3.+") {
+    implementation("mil.army.usace.hec:hec-monolith:8.+") {
         isTransitive = false
     }
-    implementation("mil.army.usace.hec:hec-nucleus-data:2.+")
-    implementation("mil.army.usace.hec:hec-nucleus-metadata:2.+")
+    implementation("mil.army.usace.hec:hec-heclib:8.+") {
+        isTransitive = false
+    }
+    implementation("mil.army.usace.hec:hec-nucleus-data:6.+")
+    implementation("mil.army.usace.hec:hec-nucleus-metadata:6.+")
     // Exactly one declaration, matching the native GDAL getNatives extracts.
     // Gradle takes the highest version on conflict, and a binding ahead of its
     // native fails at runtime on a symbol the native does not have.
